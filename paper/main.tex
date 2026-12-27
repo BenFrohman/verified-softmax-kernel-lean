@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Verified Online Softmax and Tiled Attention Reduction Kernels:\\Lean 4 Formal Invariants and C++17/CUDA Implementation}
+\author{Benjamin Stanley Frohman\\ORCID: 0009-0006-7068-3718\\\texttt{https://github.com/BenFrohman/verified-softmax-kernel-lean}}
+\date{December 27, 2026 \\ \small DOI: reserved upon Zenodo deposit}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Numerically stable online softmax and tiled attention reductions are core computational primitives in modern transformer inference and training \cite{vaswani2017attention,milakov2018online,dao2022flashattention,dao2023flashattention2}. We present a self-contained C++17 and CUDA-compatible header-only kernel library (\texttt{verified\_softmax.hpp}) paired with a machine-checked Lean 4 formalization (\texttt{leanprover/lean4:v4.26.0}, Mathlib \texttt{v4.26.0}) \cite{demoura2021lean4,mathlib2020} certifying the exact real-arithmetic invariants of max-shifted safe softmax, Milakov--Gimelshein online normalizer reduction, and FlashAttention-style tiled attention merging. Every Lean 4 theorem is verified with zero \texttt{sorry}, only the three standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and external kernel replay via \texttt{lean4checker}, and is bound to this manuscript through an independent Semantics Lock (Truth Gate). On the implementation side, IEEE-754 \texttt{float} and \texttt{double} behavior \cite{higham2002accuracy,ieee754_2019} is validated empirically across 106 C++17 unit assertions and 241 Python 80-digit \texttt{Decimal} differential runs including adversarial overflow regimes ($\pm 1000$ in \texttt{fp64}, $\pm 90$ in \texttt{fp32}).
+\end{abstract}
+
+\section{Introduction}
+Evaluating the softmax map $\operatorname{softmax}(x)_i = e^{x_i} / \sum_j e^{x_j}$ directly in IEEE-754 floating-point arithmetic fails on large logits: $e^{x}$ overflows to $+\infty$ above $\approx 709.78$ in binary64 and above $\approx 88.72$ in binary32, while large negative logits underflow to $0$ and yield $0/0 = \mathrm{NaN}$ \cite{higham2002accuracy,ieee754_2019}. The standard remedy is max-shifted safe softmax, and in GPU kernels the two-pass maximum scan is fused into a single-pass online reduction \cite{milakov2018online} and further generalized to tiled attention blocks $(m, d, o)$ in FlashAttention \cite{dao2022flashattention,dao2023flashattention2}.
+
+This repository pairs an executable C++17/CUDA-compatible kernel header with a machine-checked Lean 4 development \cite{demoura2021lean4,mathlib2020} so that the mathematical identities justifying single-pass fusion and arbitrary tile splitting are kernel-checked rather than left to informal algebra.
+
+\section{Main Formalized Result}
+
+\begin{theorem}[Online Softmax and Tiled Attention Exactness]\label{thm:main}
+For every nonempty finite real vector $x : \operatorname{Fin} n \to \mathbb{R}$ ($n > 0$), every constant shift $c \in \mathbb{R}$, every index $i, j : \operatorname{Fin} n$, every nonempty logit list $(x_0, xs)$ and split $(y_0, ys)$, and every nonempty score-value list $(p, ps)$ and split $(q, qs)$:
+\begin{enumerate}
+  \item \textbf{Bounded exponents and normalizer:} $0 < e^{x_i - \max(x)} \le 1$ and $1 \le \sum_k e^{x_k - \max(x)} \le n$.
+  \item \textbf{Exact equivalence and shift-invariance:} max-shifted safe softmax equals naive softmax identically, and shifting every entry by $c$ leaves every output probability unchanged.
+  \item \textbf{Simplex and monotonicity invariants:} $0 < \operatorname{safeSoftmax}(x)_i \le 1$, $\sum_k \operatorname{safeSoftmax}(x)_k = 1$, and $x_i \le x_j \iff \operatorname{safeSoftmax}(x)_i \le \operatorname{safeSoftmax}(x)_j$.
+  \item \textbf{Online softmax associativity and tiled splitting:} the Milakov--Gimelshein merge operator on $(m, d)$ is associative and commutative, left-folding over $(x_0, xs)$ equals the exact two-pass state $(\max, \sum e^{x_k - \max})$, and concatenating tiles equals merging their independent states.
+  \item \textbf{FlashAttention-style tiled attention exactness:} the tile-merge operator on $(m, d, o)$ is associative and commutative, left-folding over $(p, ps)$ equals the exact two-pass state, concatenating tiles equals merging their states, and the normalized output $o/d$ equals the exact softmax-weighted sum of values, which lies within $[L, U]$ whenever all values lie in $[L, U]$.
+\end{enumerate}
+\end{theorem}
+
+\section{Theorem-to-Code Correspondence}
+
+Table~\ref{tab:mapping} maps the machine-checked Lean 4 theorems in \texttt{VerifiedSoftmax/Invariants.lean} to the C++17/CUDA functions in \texttt{cpp/include/verified\_softmax.hpp}.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Invariant & Lean 4 Theorem & C++17/CUDA Symbol \\
+\midrule
+Bounded exponent ($\le 1$) & \texttt{exp\_shifted\_le\_one} & \texttt{safe\_softmax}, \texttt{online\_softmax} \\
+Normalizer bounds ($1 \le d \le n$) & \texttt{safeDenom\_ge\_one}, \texttt{safeDenom\_le\_card} & \texttt{OnlineSoftmaxState::d} \\
+Shift-invariance & \texttt{safeSoftmax\_shift\_invariant} & \texttt{safe\_softmax\_fp64/fp32} \\
+Simplex partition of unity & \texttt{safeSoftmax\_sum\_eq\_one} & \texttt{safe\_softmax}, \texttt{online\_softmax} \\
+Monotonicity \& argmax & \texttt{safeSoftmax\_mono\_iff}, \texttt{safeSoftmax\_argmax\_preserved} & \texttt{safe\_softmax} \\
+Online merge associativity & \texttt{OnlineSoftmaxState.merge\_assoc} & \texttt{OnlineSoftmaxState::merge} \\
+Single-pass / tiled equivalence & \texttt{onlineFoldL\_eq\_exact}, \texttt{onlineFoldL\_append} & \texttt{tiled\_softmax\_reduce} \\
+Attention merge associativity & \texttt{OnlineAttentionState.merge\_assoc} & \texttt{OnlineAttentionState::merge} \\
+Tiled attention exactness & \texttt{onlineAttnFoldL\_output\_eq\_weighted\_sum} & \texttt{tiled\_online\_attention\_1d} \\
+Convex output bounds & \texttt{twoPassAttention\_bounds} & \texttt{two\_pass\_attention\_1d} \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between Lean 4 formal theorems and C++17/CUDA kernel primitives.}
+\label{tab:mapping}
+\end{table}
+
+\section{C++17/CUDA Architecture and Empirical Verification}
+
+The header \texttt{cpp/include/verified\_softmax.hpp} defines \texttt{OnlineSoftmaxState<T>} and \texttt{OnlineAttentionState<T>} annotated with \texttt{\_\_host\_\_ \_\_device\_\_} under \texttt{\_\_CUDACC\_\_}, alongside a block-level CUDA row-softmax kernel (\texttt{cuda\_online\_softmax\_rows\_kernel}) that reduces thread-local states through shared memory using \texttt{OnlineSoftmaxState::merge}.
+
+On the host, the C++17 test suite (\texttt{cpp/tests/test\_softmax.cpp}, compiled with \texttt{g++ -std=c++17 -O2 -Wall -Wextra -Werror}) passes 106/106 assertions covering binary64 overflow regimes ($\pm 1000$), binary32 overflow regimes ($\pm 90$), shift-invariance, monotonicity, uniform inputs, arbitrary tile sizes, and 3-way merge associativity. The Python differential harness (\texttt{python/verify\_differential.py} and \texttt{tests/test\_differential.py}) compares the compiled C++ CLI against an independent 80-digit Python \texttt{Decimal} oracle across 141 softmax runs and 100 tiled attention runs (241 total differential runs), observing maximum binary64 probability error $1.38 \times 10^{-14}$, maximum simplex sum error $6.66 \times 10^{-16}$, and maximum tiled attention output error $9.57 \times 10^{-14}$.
+
+\section{Scope Boundaries and Verification Discipline}
+
+\begin{remark}[Exact Real Arithmetic vs.\ IEEE-754 Rounding]
+All Lean 4 theorems in \texttt{VerifiedSoftmax/} are proved over exact real arithmetic ($\mathbb{R}$) using Mathlib's \texttt{Real.exp} \cite{mathlib2020}. This repository does \emph{not} claim a machine-checked Lean 4 proof of IEEE-754 finite-precision rounding error bounds or CUDA hardware execution semantics; instead, finite-precision IEEE-754 \texttt{float}/\texttt{double} behavior is validated empirically through the C++17 unit suite and the 80-digit Python \texttt{Decimal} differential oracle.
+\end{remark}
+
+All Lean 4 modules are compiled under \texttt{leanprover/lean4:v4.26.0}, audited via \texttt{VerifiedSoftmax/AxiomAudit.lean} (31 audited theorems using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), externally replayed by \texttt{lean4checker}, and locked to Theorem~\ref{thm:main} via \texttt{VerifiedSoftmax/Semantics.lean} and \texttt{truth-gate.lock.json}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/BenFrohman/verified-softmax-kernel-lean",
+  "paper_path": "paper/main.tex",
+  "paper_sha256": "bd806126f46b65c6d6a8928478302c72d281f02219a6bdfa661c05dcf2218972",
+  "formal_claim_sha256": "9dd4b5ddf95d41cc86c8dd100da62ed2b949e9b927ab38f53fc01f96779fd079",
+  "paper_claim_sha256": "4f19dbcc874ce84fd8248caf95c7287eba37acd804629c0a464fcc992da0c6b7",
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "locked_by": "Benjamin Stanley Frohman",
+  "locked_on": "2026-12-27",
+  "status": "locked"
+}

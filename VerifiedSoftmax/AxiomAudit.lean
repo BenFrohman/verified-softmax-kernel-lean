@@ -1,0 +1,33 @@
+import VerifiedSoftmax.Semantics
+
+#print axioms VerifiedSoftmax.vecMax_ge
+#print axioms VerifiedSoftmax.vecMax_exists
+#print axioms VerifiedSoftmax.vecMax_shift
+#print axioms VerifiedSoftmax.exp_shifted_pos
+#print axioms VerifiedSoftmax.exp_shifted_le_one
+#print axioms VerifiedSoftmax.safeDenom_ge_one
+#print axioms VerifiedSoftmax.safeDenom_le_card
+#print axioms VerifiedSoftmax.safeDenom_pos
+#print axioms VerifiedSoftmax.naiveDenom_pos
+#print axioms VerifiedSoftmax.safeDenom_eq_mul_naiveDenom
+#print axioms VerifiedSoftmax.safeSoftmax_eq_naiveSoftmax
+#print axioms VerifiedSoftmax.safeSoftmax_shift_invariant
+#print axioms VerifiedSoftmax.safeSoftmax_pos
+#print axioms VerifiedSoftmax.safeSoftmax_le_one
+#print axioms VerifiedSoftmax.safeSoftmax_sum_eq_one
+#print axioms VerifiedSoftmax.safeSoftmax_mono_iff
+#print axioms VerifiedSoftmax.safeSoftmax_argmax_preserved
+#print axioms VerifiedSoftmax.safeSoftmax_uniform
+#print axioms VerifiedSoftmax.twoPassAttention_bounds
+#print axioms VerifiedSoftmax.OnlineSoftmaxState.merge_comm
+#print axioms VerifiedSoftmax.OnlineSoftmaxState.merge_assoc
+#print axioms VerifiedSoftmax.onlineFoldL_append
+#print axioms VerifiedSoftmax.onlineFoldL_eq_exact
+#print axioms VerifiedSoftmax.OnlineAttentionState.merge_comm
+#print axioms VerifiedSoftmax.OnlineAttentionState.merge_assoc
+#print axioms VerifiedSoftmax.onlineAttnFoldL_append
+#print axioms VerifiedSoftmax.onlineAttnFoldL_eq_exact
+#print axioms VerifiedSoftmax.onlineAttnFoldL_output_eq_weighted_sum
+#print axioms VerifiedSoftmax.intended_correspondence
+#print axioms VerifiedSoftmax.certified_formal_claim
+#print axioms VerifiedSoftmax.certified_paper_claim
