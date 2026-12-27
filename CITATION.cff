@@ -8,6 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0006-7068-3718"
     affiliation: "Independent Researcher"
 version: "1.0.0"
+doi: "10.5281/zenodo.25689151"
+date-released: "2026-12-27"
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/verified-softmax-kernel-lean"
 url: "https://github.com/BenFrohman/verified-softmax-kernel-lean"

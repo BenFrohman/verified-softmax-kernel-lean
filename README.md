@@ -5,6 +5,7 @@
 [![C++ and Python CI](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/cpp-python-ci.yml/badge.svg)](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/cpp-python-ci.yml)
 [![Citation check](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25689151.svg)](https://doi.org/10.5281/zenodo.25689151)
 
 A self-contained C++17 and CUDA-compatible header-only implementation of numerically stable max-shifted safe softmax, Milakov--Gimelshein single-pass online softmax, and FlashAttention-style tiled attention reduction, backed by 31 machine-checked Lean 4 theorems (`leanprover/lean4:v4.26.0`, Mathlib `v4.26.0`, zero `sorry`, standard axioms only, and full `lean4checker` kernel replay).
 
@@ -79,7 +80,7 @@ python3 -m unittest discover -s tests -v
 
 If you use this software, kernel header, or Lean 4 formalization, please cite it using [`CITATION.cff`](CITATION.cff) or the BibTeX entry below.
 
-- **Zenodo DOI:** DOI reserved upon publication (placeholder — will be updated once the Zenodo deposit is published).
+- **Zenodo DOI:** [10.5281/zenodo.25689151](https://doi.org/10.5281/zenodo.25689151) (version 1.0.0, December 27, 2026). Concept DOI: [10.5281/zenodo.25689150](https://doi.org/10.5281/zenodo.25689150).
 - **Author:** Benjamin Stanley Frohman (ORCID: [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718))
 
 ```bibtex
@@ -90,7 +91,8 @@ If you use this software, kernel header, or Lean 4 formalization, please cite it
   version = {1.0.0},
   license = {Apache-2.0},
   url     = {https://github.com/BenFrohman/verified-softmax-kernel-lean},
-  note    = {Zenodo DOI reserved upon publication}
+  doi     = {10.5281/zenodo.25689151},
+  note    = {Concept DOI: 10.5281/zenodo.25689150}
 }
 ```
 
