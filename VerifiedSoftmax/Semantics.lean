@@ -50,7 +50,7 @@ def formal_claim : Prop :=
 Independent literal Lean transcription of Theorem 2.1 in `paper/main.tex`.
 
 - Paper path: `paper/main.tex`
-- Paper SHA-256: `352fcf6054cd1f62ef033a02c78246c3b969eef3ffaa70bb0a7e4f5251b962cd`
+- Paper SHA-256: `e3a431651239db96a5bf2ab661a38b3bc1a5b5446a6243ace38d6ba7839a49e9`
 - Section: Section 2, Theorem 2.1 (Online Softmax and Tiled Attention Exactness)
 - Verbatim English quote:
   "For every nonempty finite real vector x : Fin n -> R (n > 0), every constant shift c in R,
