@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "https://github.com/BenFrohman/verified-softmax-kernel-lean",
   "paper_path": "paper/main.tex",
-  "paper_sha256": "bbc42262331a0e651b4cebde9ad6145430a694a9f1d2294d159028f72b8d0fc5",
+  "paper_sha256": "9afc650071b452c5128fd114788e2019e77f2a5c6169fcf33e4e403116fba4ea",
   "formal_claim_sha256": "9dd4b5ddf95d41cc86c8dd100da62ed2b949e9b927ab38f53fc01f96779fd079",
   "paper_claim_sha256": "4f19dbcc874ce84fd8248caf95c7287eba37acd804629c0a464fcc992da0c6b7",
   "toolchain": "leanprover/lean4:v4.26.0",
