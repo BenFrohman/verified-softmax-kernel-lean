@@ -5,7 +5,8 @@
 [![C++ and Python CI](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/cpp-python-ci.yml/badge.svg)](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/cpp-python-ci.yml)
 [![Citation check](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25689151.svg)](https://doi.org/10.5281/zenodo.25689151)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735342.svg)](https://doi.org/10.5281/zenodo.25735342)
+[![Kernel certificate](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/runs/52425206866)
 
 A self-contained C++17 and CUDA-compatible header-only implementation of numerically stable max-shifted safe softmax, Milakov--Gimelshein single-pass online softmax, and FlashAttention-style tiled attention reduction, backed by 31 machine-checked Lean 4 theorems (`leanprover/lean4:v4.26.0`, Mathlib `v4.26.0`, zero `sorry`, standard axioms only, and full `lean4checker` kernel replay).
 
@@ -80,7 +81,8 @@ python3 -m unittest discover -s tests -v
 
 If you use this software, kernel header, or Lean 4 formalization, please cite it using [`CITATION.cff`](CITATION.cff) or the BibTeX entry below.
 
-- **Zenodo DOI:** [10.5281/zenodo.25689151](https://doi.org/10.5281/zenodo.25689151) (version 1.0.0, December 27, 2026). Concept DOI: [10.5281/zenodo.25689150](https://doi.org/10.5281/zenodo.25689150).
+- **Zenodo DOI:** [10.5281/zenodo.25735342](https://doi.org/10.5281/zenodo.25735342) (version 1.0.1, December 28, 2026). Concept DOI: [10.5281/zenodo.25689150](https://doi.org/10.5281/zenodo.25689150).
+- **Machine-checked kernel certificate:** [GitHub Actions run 52425206866](https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/runs/52425206866), artifact `kernel-certificate`, on commit `0f2d44bc72f010cfa4c86a1a6ce743a65e3bfb91`: 48 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, `leanchecker` replay of 5 of 5 modules.
 - **Author:** Benjamin Stanley Frohman (ORCID: [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718))
 
 ```bibtex
@@ -88,10 +90,10 @@ If you use this software, kernel header, or Lean 4 formalization, please cite it
   author  = {Frohman, Benjamin Stanley},
   title   = {Verified Online Softmax and Tiled Attention Reduction Kernels: Lean 4 Formal Invariants and C++17/CUDA Implementation},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   license = {Apache-2.0},
   url     = {https://github.com/BenFrohman/verified-softmax-kernel-lean},
-  doi     = {10.5281/zenodo.25689151},
+  doi     = {10.5281/zenodo.25735342},
   note    = {Concept DOI: 10.5281/zenodo.25689150}
 }
 ```

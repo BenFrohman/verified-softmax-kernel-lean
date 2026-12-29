@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{hyperref}
+\usepackage{seqsplit}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -11,7 +12,7 @@
 
 \title{Verified Online Softmax and Tiled Attention Reduction Kernels:\\Lean 4 Formal Invariants and C++17/CUDA Implementation}
 \author{Benjamin Stanley Frohman\\ORCID: 0009-0006-7068-3718\\\texttt{https://github.com/BenFrohman/verified-softmax-kernel-lean}}
-\date{December 27, 2026 \\ \small Version 1.0.0\\ DOI: \href{https://doi.org/10.5281/zenodo.25689151}{10.5281/zenodo.25689151}\\ Concept DOI: \href{https://doi.org/10.5281/zenodo.25689150}{10.5281/zenodo.25689150}}
+\date{December 28, 2026 \\ \small Version 1.0.1\\ DOI: \href{https://doi.org/10.5281/zenodo.25735342}{10.5281/zenodo.25735342}\\ Concept DOI: \href{https://doi.org/10.5281/zenodo.25689150}{10.5281/zenodo.25689150}}
 
 \begin{document}
 \maketitle
@@ -78,6 +79,9 @@ All Lean 4 theorems in \texttt{VerifiedSoftmax/} are proved over exact real arit
 \end{remark}
 
 All Lean 4 modules are compiled under \texttt{leanprover/lean4:v4.26.0}, audited via \texttt{VerifiedSoftmax/AxiomAudit.lean} (31 audited theorems using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), externally replayed by \texttt{lean4checker}, and locked to Theorem~\ref{thm:main} via \texttt{VerifiedSoftmax/Semantics.lean} and \texttt{truth-gate.lock.json}.
+
+\paragraph{Machine-checked certificate.}
+The Lean~4 development in this repository is certified by a machine-written GitHub Actions kernel certificate produced on commit \texttt{\seqsplit{0f2d44bc72f010cfa4c86a1a6ce743a65e3bfb91}}: run \href{https://github.com/BenFrohman/verified-softmax-kernel-lean/actions/runs/52425206866}{52425206866}, artifact \texttt{kernel-certificate}. The certificate records 48 theorems, 0 \texttt{sorry}, dependence only on the axiom set $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (or on no axioms), and \texttt{leanchecker} replay of 5 of 5 modules with 0 failures. The follow-up commit that adds this paragraph and the version 1.0.1 citation metadata changes only the paper, the citation metadata, and the paper-hash pins of the Truth Gate lock; it changes no Lean theorem or proof.
 
 \bibliographystyle{plain}
 \bibliography{references}
